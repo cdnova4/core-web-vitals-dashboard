@@ -1,0 +1,290 @@
+{
+  "render-blocking-resources": {
+    "title": "Eliminate render-blocking resources",
+    "metric": "LCP",
+    "explanation": "The browser has to download and parse certain CSS and JavaScript files before it can draw anything on screen, so these files delay the very first paint.",
+    "howToFix": "Inline small critical CSS, defer or async non-critical scripts, and split large CSS bundles so only what's needed for the first screen blocks rendering.",
+    "ecommerceNote": "Tag managers, A/B testing snippets, and theme-wide CSS bundles are common culprits on category and product pages - check what's loading before the fold even renders.",
+    "needsReview": true
+  },
+  "unused-css-rules": {
+    "title": "Reduce unused CSS",
+    "metric": "LCP",
+    "explanation": "The page downloads CSS rules that never get applied to anything on that particular page, which adds extra bytes and parsing time before the page can render.",
+    "howToFix": "Split CSS per page template instead of shipping one global stylesheet everywhere, or use a tool to strip unused selectors from the production build.",
+    "ecommerceNote": "A single theme stylesheet shared across home, category, product, and cart pages often carries styles for components that only appear on one of those templates.",
+    "needsReview": true
+  },
+  "unused-javascript": {
+    "title": "Reduce unused JavaScript",
+    "metric": "TBT",
+    "explanation": "The page ships JavaScript that is never executed on this page, which still costs download time and can still block the main thread while it's parsed.",
+    "howToFix": "Code-split by route or template so product pages don't load cart or checkout logic and vice versa, and audit third-party scripts for ones that aren't actually used.",
+    "ecommerceNote": "Bundled analytics, recommendation widgets, and merchandising scripts are frequently loaded site-wide even though only certain templates use them.",
+    "needsReview": true
+  },
+  "unminified-css": {
+    "title": "Minify CSS",
+    "metric": "LCP",
+    "explanation": "The CSS file is served with extra whitespace, comments, or long names, which makes it bigger to download than it needs to be.",
+    "howToFix": "Turn on CSS minification in the build pipeline - most modern bundlers and CMS/theme platforms support this as a one-time configuration change.",
+    "ecommerceNote": "Often shows up when a theme or page builder exports CSS in development mode straight to production.",
+    "needsReview": true
+  },
+  "unminified-javascript": {
+    "title": "Minify JavaScript",
+    "metric": "TBT",
+    "explanation": "The JavaScript file is served without minification, so it's larger to download and slower to parse than a minified version of the same code.",
+    "howToFix": "Enable minification in the build or bundler configuration, or check whether a third-party script offers a minified production build.",
+    "ecommerceNote": "Custom checkout or merchandising scripts added outside the main build pipeline are the usual source of this on eCommerce sites.",
+    "needsReview": true
+  },
+  "modern-image-formats": {
+    "title": "Serve images in modern formats",
+    "metric": "LCP",
+    "explanation": "Images are served as JPEG or PNG when a modern format like WebP or AVIF would show the same image in a noticeably smaller file.",
+    "howToFix": "Serve WebP or AVIF with a fallback for older browsers, usually via an image CDN or the <picture> element with multiple sources.",
+    "ecommerceNote": "Product photography is usually the biggest offender here - a product gallery with 5-10 full-resolution JPEGs adds up fast.",
+    "needsReview": true
+  },
+  "uses-responsive-images": {
+    "title": "Properly size images",
+    "metric": "LCP",
+    "explanation": "The image delivered is much larger than the space it's displayed in, so the browser downloads far more pixel data than it will ever show.",
+    "howToFix": "Serve multiple image sizes with srcset so the browser picks the right one for the device, instead of shipping one oversized master image everywhere.",
+    "ecommerceNote": "Product thumbnails on category pages are a frequent case - the same high-resolution image used on the product detail page often gets reused unscaled in a small grid tile.",
+    "needsReview": true
+  },
+  "efficient-animated-content": {
+    "title": "Use video formats for animated content",
+    "metric": "LCP",
+    "explanation": "An animated GIF is being used where a video format would deliver the same animation in a much smaller file.",
+    "howToFix": "Replace animated GIFs with MP4 or WebM video, which compress animation far more efficiently.",
+    "ecommerceNote": "Animated promotional banners and \"how it works\" product GIFs are common on home and category pages.",
+    "needsReview": true
+  },
+  "uses-optimized-images": {
+    "title": "Efficiently encode images",
+    "metric": "LCP",
+    "explanation": "Images are encoded at a higher quality or file size than needed for how they're displayed, wasting bytes without a visible difference.",
+    "howToFix": "Re-compress images at a reasonable quality setting (often 70-85% for JPEG) using an image optimization tool or CDN.",
+    "ecommerceNote": "Images uploaded straight from a product photoshoot or a vendor feed are often not optimized at all before going live.",
+    "needsReview": true
+  },
+  "uses-text-compression": {
+    "title": "Enable text compression",
+    "metric": "LCP",
+    "explanation": "Text-based resources like HTML, CSS, and JavaScript are being served without gzip or brotli compression, so they're larger to transfer than necessary.",
+    "howToFix": "Turn on gzip or brotli compression at the server or CDN level - this is usually a configuration change, not a code change.",
+    "ecommerceNote": "Worth checking per-template, since a CDN rule or server config change can sometimes miss certain path patterns like a dedicated checkout subdomain.",
+    "needsReview": true
+  },
+  "server-response-time": {
+    "title": "Reduce initial server response time",
+    "metric": "LCP",
+    "explanation": "The server takes a long time to respond with the very first byte of the page, which delays everything else from starting.",
+    "howToFix": "Add server-side caching, speed up slow database queries, or move to faster hosting/edge rendering for the slow route.",
+    "ecommerceNote": "Product and category pages that compute live inventory, pricing, or personalized recommendations server-side are frequent hotspots.",
+    "needsReview": true
+  },
+  "redirects": {
+    "title": "Avoid multiple page redirects",
+    "metric": "LCP",
+    "explanation": "The browser is bounced through one or more redirects before it reaches the final page, and each hop adds a full network round trip before the page can even start loading.",
+    "howToFix": "Point links and sitemaps directly at the final URL instead of a redirecting one, and clean up redirect chains in the CMS or routing layer.",
+    "ecommerceNote": "Common after a URL structure migration, or when category/product URLs get regenerated and old links aren't updated to the new canonical URL.",
+    "needsReview": true
+  },
+  "uses-rel-preconnect": {
+    "title": "Preconnect to required origins",
+    "metric": "LCP",
+    "explanation": "The page connects to an important third-party domain (fonts, CDN, tag manager) only once the browser discovers it needs to, instead of starting that connection early.",
+    "howToFix": "Add <link rel=\"preconnect\"> for the handful of third-party origins that matter most for the initial render.",
+    "ecommerceNote": "Image CDNs and font providers are good preconnect candidates on nearly every template.",
+    "needsReview": true
+  },
+  "uses-rel-preload": {
+    "title": "Preload key requests",
+    "metric": "LCP",
+    "explanation": "A critical resource, often the LCP image or a key font, is discovered late because it's referenced deep in CSS or JavaScript instead of up front in the HTML.",
+    "howToFix": "Add <link rel=\"preload\"> for the specific resource that renders the largest content element.",
+    "ecommerceNote": "The hero product image on a product page or the top banner on a category page are typical LCP elements worth preloading explicitly.",
+    "needsReview": true
+  },
+  "font-display": {
+    "title": "Ensure text remains visible during webfont load",
+    "metric": "CLS",
+    "explanation": "Custom web fonts load without a font-display strategy, so text can be invisible while the font loads, or swap in and shift layout once it arrives.",
+    "howToFix": "Set font-display: swap (or optional) in the @font-face rule so fallback text shows immediately and doesn't jump when the real font loads.",
+    "ecommerceNote": "Brand fonts used for product titles and prices are a common cause of layout shift right where shoppers are reading.",
+    "needsReview": true
+  },
+  "third-party-summary": {
+    "title": "Reduce the impact of third-party code",
+    "metric": "TBT",
+    "explanation": "Scripts from outside your own site, like analytics, ads, or chat widgets, are using enough main-thread time to measurably slow the page down.",
+    "howToFix": "Load non-essential third-party scripts after the page is interactive, or defer them until the user scrolls or interacts.",
+    "ecommerceNote": "Tag managers, live chat widgets, reviews platforms, and A/B testing tools frequently stack up on eCommerce sites and compound each other's cost.",
+    "needsReview": true
+  },
+  "third-party-facades": {
+    "title": "Lazy load third-party resources with facades",
+    "metric": "TBT",
+    "explanation": "A third-party embed (like a video or chat widget) loads its full script immediately, even though it isn't needed until the user interacts with it.",
+    "howToFix": "Show a lightweight placeholder (a facade) and only load the real third-party script once the user clicks or scrolls to it.",
+    "ecommerceNote": "Embedded product videos and live chat widgets are good facade candidates - most shoppers never click them.",
+    "needsReview": true
+  },
+  "bootup-time": {
+    "title": "Reduce JavaScript execution time",
+    "metric": "TBT",
+    "explanation": "The browser spends a significant amount of time running JavaScript during page load, which keeps the main thread busy and delays the page from responding to input.",
+    "howToFix": "Break up large scripts, remove unused code paths, and move expensive work off the main thread or out of the critical load path.",
+    "ecommerceNote": "Personalization and recommendation engines that run complex logic client-side on every page view are a common source.",
+    "needsReview": true
+  },
+  "mainthread-work-breakdown": {
+    "title": "Minimize main-thread work",
+    "metric": "TBT",
+    "explanation": "The main thread is busy with a mix of script execution, style/layout calculation, and rendering, leaving less room to respond quickly to user input.",
+    "howToFix": "Reduce the amount of JavaScript running during load, simplify complex CSS selectors, and avoid layout-triggering operations in hot code paths.",
+    "ecommerceNote": "Product configurators and large filterable category grids often do heavy DOM work on load.",
+    "needsReview": true
+  },
+  "dom-size": {
+    "title": "Avoid an excessive DOM size",
+    "metric": "TBT",
+    "explanation": "The page has an unusually large number of DOM elements, which makes style calculation, layout, and JavaScript DOM queries slower across the board.",
+    "howToFix": "Paginate or virtualize long lists, simplify nested wrapper markup, and avoid rendering offscreen content that isn't needed yet.",
+    "ecommerceNote": "Category pages that render every product card's full markup (instead of paginating or virtualizing) are the classic case.",
+    "needsReview": true
+  },
+  "critical-request-chains": {
+    "title": "Avoid chaining critical requests",
+    "metric": "LCP",
+    "explanation": "Several resources needed for the first render depend on each other in sequence, so the browser has to wait for one to finish before it can even start the next.",
+    "howToFix": "Flatten the dependency chain by loading key resources in parallel, inlining small critical CSS, and avoiding CSS that imports more CSS.",
+    "ecommerceNote": "A stylesheet that @imports theme CSS which itself imports component CSS is a common chain on template-heavy eCommerce builds.",
+    "needsReview": true
+  },
+  "layout-shift-elements": {
+    "title": "Avoid large layout shifts",
+    "metric": "CLS",
+    "explanation": "One or more elements on the page move after the initial render, which is jarring and can cause accidental clicks.",
+    "howToFix": "Reserve space for elements that load late (images, ads, embeds) by setting explicit width/height or aspect-ratio before content arrives.",
+    "ecommerceNote": "Promo banners, \"free shipping\" bars, and late-loading price or stock badges are frequent shifters right in a shopper's path.",
+    "needsReview": true
+  },
+  "non-composited-animations": {
+    "title": "Avoid non-composited animations",
+    "metric": "CLS",
+    "explanation": "An animation is implemented in a way that forces the browser to recalculate layout on every frame instead of handling it efficiently on the compositor.",
+    "howToFix": "Animate transform and opacity instead of properties like top, left, width, or height.",
+    "ecommerceNote": "Image carousels and \"add to cart\" confirmation animations are common offenders.",
+    "needsReview": true
+  },
+  "unsized-images": {
+    "title": "Set explicit width and height on images",
+    "metric": "CLS",
+    "explanation": "An image element doesn't declare its dimensions, so the browser doesn't know how much space to reserve and the layout jumps once the image loads.",
+    "howToFix": "Always set width and height (or aspect-ratio in CSS) on image tags, even when they're also styled responsively.",
+    "ecommerceNote": "Product grid thumbnails and lazy-loaded gallery images are the most common source of this on eCommerce templates.",
+    "needsReview": true
+  },
+  "lcp-lazy-loaded": {
+    "title": "Largest Contentful Paint image was lazily loaded",
+    "metric": "LCP",
+    "explanation": "The image that ends up being the page's largest content element is set to lazy-load, which delays it instead of letting the browser fetch it right away.",
+    "howToFix": "Remove loading=\"lazy\" from the hero or above-the-fold image that's likely to be the LCP element, and consider preloading it instead.",
+    "ecommerceNote": "A global \"lazy-load all images\" setting in a theme or page builder often accidentally includes the main product photo.",
+    "needsReview": true
+  },
+  "legacy-javascript": {
+    "title": "Avoid serving legacy JavaScript to modern browsers",
+    "metric": "TBT",
+    "explanation": "The page ships compiled JavaScript with compatibility fallbacks for very old browsers, which adds extra code that modern browsers don't need.",
+    "howToFix": "Adjust the build's browser targets (browserslist or equivalent) so modern syntax ships to modern browsers without unnecessary transpilation.",
+    "ecommerceNote": "Easy to miss on sites built with an older starter template or theme that hasn't updated its build target list in years.",
+    "needsReview": true
+  },
+  "duplicated-javascript": {
+    "title": "Remove duplicate modules in JavaScript bundles",
+    "metric": "TBT",
+    "explanation": "The same JavaScript module or library is bundled more than once, usually under different versions, which wastes download and parse time.",
+    "howToFix": "Deduplicate dependencies in the bundler configuration, or align third-party scripts and your own bundle on the same library version.",
+    "ecommerceNote": "Common when a checkout widget or payment SDK bundles its own copy of a library (like a date picker or framework) that the rest of the site already includes.",
+    "needsReview": true
+  },
+  "total-byte-weight": {
+    "title": "Avoid enormous network payloads",
+    "metric": "LCP",
+    "explanation": "The total amount of data the page downloads is large enough to slow down loading, especially on slower connections.",
+    "howToFix": "Audit the page's heaviest resources (usually images and scripts) and apply the specific fixes for whichever ones dominate the payload.",
+    "ecommerceNote": "Product pages with many high-resolution gallery images and multiple third-party scripts tend to carry the heaviest payloads on an eCommerce site.",
+    "needsReview": true
+  },
+  "cache-insight": {
+    "title": "Use efficient cache lifetimes",
+    "metric": "LCP",
+    "explanation": "Static assets like images, CSS, and JavaScript are served with a short or missing cache lifetime, so returning visitors re-download files that haven't changed.",
+    "howToFix": "Set long cache lifetimes (with cache-busting filenames) for static assets at the server or CDN level.",
+    "ecommerceNote": "Product images and theme assets rarely change once published, making them good candidates for long cache lifetimes.",
+    "needsReview": true
+  },
+  "lcp-discovery-insight": {
+    "title": "LCP element discovery",
+    "metric": "LCP",
+    "explanation": "The browser can't find or start loading the page's largest content element early enough - often because it's not in the initial HTML, isn't preloaded, or is loaded lazily.",
+    "howToFix": "Make sure the LCP element (usually the hero or main product image) is a plain <img> in the initial HTML, isn't lazy-loaded, and is preloaded if possible.",
+    "ecommerceNote": "Product pages that render the main image via JavaScript after the initial HTML loads are especially prone to this.",
+    "needsReview": true
+  },
+  "cls-culprits-insight": {
+    "title": "Layout shift culprits",
+    "metric": "CLS",
+    "explanation": "Identifies which specific elements are causing layout shift on the page, grouping the likely causes together.",
+    "howToFix": "Work through the flagged elements individually, applying sized-image, reserved-space, or animation fixes as appropriate to each one.",
+    "ecommerceNote": "Useful as a starting checklist when a template has several small shifts rather than one obvious culprit.",
+    "needsReview": true
+  },
+  "forced-reflow-insight": {
+    "title": "Forced reflow",
+    "metric": "TBT",
+    "explanation": "JavaScript reads a layout property (like an element's size or position) right after changing the DOM, forcing the browser to recalculate layout synchronously instead of in its normal batch.",
+    "howToFix": "Batch DOM reads and writes separately instead of interleaving them, and avoid reading layout properties in tight loops.",
+    "ecommerceNote": "Custom product image zoom, sticky \"add to cart\" bars, and carousel scripts are common sources of forced reflows.",
+    "needsReview": true
+  },
+  "image-delivery-insight": {
+    "title": "Improve image delivery",
+    "metric": "LCP",
+    "explanation": "Images could be delivered as smaller files - through better compression, a modern format, or sizing them to how they're actually displayed - without a visible quality loss.",
+    "howToFix": "Combine the specific fixes Lighthouse lists for this page: modern formats (WebP/AVIF), correct sizing with srcset, and reasonable compression settings.",
+    "ecommerceNote": "This usually consolidates several separate product-image issues into one insight - worth checking the image pipeline (CDN, CMS upload settings) rather than fixing images one by one.",
+    "needsReview": true
+  },
+  "legacy-javascript-insight": {
+    "title": "Legacy JavaScript",
+    "metric": "TBT",
+    "explanation": "The page ships compatibility code for old browsers that modern browsers don't need, adding extra bytes and parse time for no benefit to most visitors.",
+    "howToFix": "Adjust the build's browser targets (browserslist or equivalent) so modern syntax ships to modern browsers without unnecessary transpilation or polyfills.",
+    "ecommerceNote": "Easy to miss on sites built with an older starter template or theme that hasn't updated its build target list in years.",
+    "needsReview": true
+  },
+  "network-dependency-tree-insight": {
+    "title": "Network dependency tree",
+    "metric": "LCP",
+    "explanation": "Several resources needed for the first render depend on each other in a chain, so the browser has to wait for one to finish before it can even start the next.",
+    "howToFix": "Flatten the dependency chain by loading key resources in parallel, inlining small critical CSS, and avoiding CSS that imports more CSS.",
+    "ecommerceNote": "A stylesheet that @imports theme CSS which itself imports component CSS is a common chain on template-heavy eCommerce builds.",
+    "needsReview": true
+  },
+  "render-blocking-insight": {
+    "title": "Render-blocking requests",
+    "metric": "LCP",
+    "explanation": "The browser has to download and parse certain CSS and JavaScript files before it can draw anything on screen, so these requests delay the very first paint.",
+    "howToFix": "Inline small critical CSS, defer or async non-critical scripts, and split large CSS bundles so only what's needed for the first screen blocks rendering.",
+    "ecommerceNote": "Tag managers, A/B testing snippets, and theme-wide CSS bundles are common culprits on category and product pages.",
+    "needsReview": true
+  }
+}

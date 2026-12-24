@@ -1,0 +1,68 @@
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 6.5rem;
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.value {
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.statusRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+}
+
+/* Synced to the real Google CWV traffic-light colors: good is green, not
+   quiet grey, matching how PSI and Search Console actually render ratings. */
+.statusGood {
+  color: var(--status-good);
+  font-weight: 500;
+}
+
+.statusNeedsImprovement {
+  color: var(--status-warning);
+  font-weight: 500;
+}
+
+.statusPoor {
+  color: var(--status-poor);
+  font-weight: 600;
+}
+
+.statusNoData {
+  color: var(--text-muted);
+}
+
+.dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dotGood {
+  background: var(--status-good);
+}
+
+.dotNeedsImprovement {
+  background: var(--status-warning);
+}
+
+.dotPoor {
+  background: var(--status-poor);
+}

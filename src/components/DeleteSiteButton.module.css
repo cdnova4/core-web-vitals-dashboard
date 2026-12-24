@@ -1,0 +1,28 @@
+.button {
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  color: var(--status-poor);
+  border-color: color-mix(in srgb, var(--status-poor) 40%, var(--border));
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.confirming {
+  color: var(--on-accent);
+  background: var(--status-poor);
+  border-color: var(--status-poor);
+  font-weight: 600;
+}

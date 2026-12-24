@@ -32,10 +32,19 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
 
+# local JSON result storage - never commit scraped/audited site data
+/data/*
+!/data/.gitkeep
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# editor / assistant runtime state - personal, not project config
+.vscode/
+.claude/

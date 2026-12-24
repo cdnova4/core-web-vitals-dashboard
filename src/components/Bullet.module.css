@@ -1,0 +1,42 @@
+.track {
+  position: relative;
+  height: 0.5rem;
+  display: flex;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.zone {
+  height: 100%;
+}
+
+/* Zones synced to the same green/amber/red used everywhere else, at low
+   opacity so the solid value bar on top still reads clearly. */
+.zoneGood {
+  background: color-mix(in srgb, var(--status-good) 22%, transparent);
+}
+
+.zoneFair {
+  background: color-mix(in srgb, var(--status-warning) 28%, transparent);
+}
+
+.zonePoor {
+  background: color-mix(in srgb, var(--status-poor) 30%, transparent);
+}
+
+.value {
+  position: absolute;
+  top: 0.125rem;
+  bottom: 0.125rem;
+  left: 0;
+  border-radius: 999px;
+  background: var(--text-primary);
+}
+
+.target {
+  position: absolute;
+  top: -0.1rem;
+  bottom: -0.1rem;
+  width: 2px;
+  background: var(--text-primary);
+}

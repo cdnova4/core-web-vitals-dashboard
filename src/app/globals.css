@@ -1,12 +1,70 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --page: #f8f8f6;
+  --surface: #ffffff;
+  --surface-2: #f1f1ef;
+  --text-primary: #17171a;
+  --text-secondary: #48484d;
+  --text-muted: #66666d;
+  --gridline: rgb(0 0 0 / 0.075);
+  --border: rgb(0 0 0 / 0.075);
+  --border-strong: rgb(0 0 0 / 0.14);
+  --baseline: rgb(0 0 0 / 0.14);
+
+  --accent: #3e63dd;
+  --on-accent: #ffffff;
+
+  /* Synced to Lighthouse/PageSpeed Insights' own official gauge colors, so
+     a rating here reads the same as it would in PSI or Search Console. */
+  --status-good: #0cce6b;
+  --status-warning: #ffa400;
+  --status-poor: #ff4e42;
+
+  --series-lcp: #2a78d6;
+  --series-inp: #1baf7a;
+  --series-cls: #eda100;
+  --series-fcp: #7c5cff;
+  --series-ttfb: #e05297;
+
+  --link: #3e63dd;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 1px rgb(0 0 0 / 0.02);
+  --shadow-pop: 0 12px 32px -8px rgb(0 0 0 / 0.18), 0 0 0 1px rgb(0 0 0 / 0.06);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --page: #0b0b0d;
+    --surface: #141417;
+    --surface-2: #1c1c20;
+    --text-primary: #f3f3f5;
+    --text-secondary: #c4c4ca;
+    --text-muted: #8c8c95;
+    --gridline: rgb(255 255 255 / 0.08);
+    --border: rgb(255 255 255 / 0.08);
+    --border-strong: rgb(255 255 255 / 0.16);
+    --baseline: rgb(255 255 255 / 0.16);
+
+    --accent: #7b96ff;
+    --on-accent: #0b0b0d;
+
+    --status-good: #0cce6b;
+    --status-warning: #ffa400;
+    --status-poor: #ff4e42;
+
+    --series-lcp: #3987e5;
+    --series-inp: #199e70;
+    --series-cls: #c98500;
+    --series-fcp: #9b7bff;
+    --series-ttfb: #f06ba8;
+
+    --link: #7b96ff;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 1px rgb(0 0 0 / 0.2);
+    --shadow-pop: 0 12px 32px -8px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  html {
+    color-scheme: dark;
   }
 }
 
@@ -24,9 +82,10 @@ body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-primary);
+  background: var(--page);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 14px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -38,12 +97,38 @@ body {
 }
 
 a {
-  color: inherit;
+  color: var(--link);
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+a:hover {
+  text-decoration: underline;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

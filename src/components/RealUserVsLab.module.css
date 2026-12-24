@@ -1,0 +1,32 @@
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 36rem) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.columnLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.noData {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 0.65rem 0.1rem;
+}

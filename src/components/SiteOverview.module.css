@@ -1,0 +1,376 @@
+/* Shared strategy toggle - drives the heatmap, list, and bulk audit button */
+.strategyRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.strategyLabel {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.strategyNote {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  flex-basis: 100%;
+}
+
+/* Heatmap */
+.heatmapWrap {
+  overflow-x: auto;
+}
+
+.heatmap {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, auto) repeat(6, minmax(4.25rem, 1fr));
+  gap: 0.4rem;
+  min-width: 40rem;
+}
+
+.cornerCell {
+  /* empty header cell above the row labels */
+}
+
+.groupHeader {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--gridline);
+  margin-bottom: 0.2rem;
+}
+
+.colHeader {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: center;
+  padding-bottom: 0.2rem;
+}
+
+.rowButton {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: capitalize;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  border-radius: 0.4rem;
+}
+
+.rowButton:hover {
+  color: var(--accent);
+}
+
+.rowButtonActive {
+  color: var(--accent);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  height: 2.6rem;
+  border-radius: 0.6rem;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  background: var(--surface-2);
+}
+
+.cellGood {
+  background: color-mix(in srgb, var(--status-good) 16%, var(--surface-2));
+  color: var(--status-good);
+  font-weight: 600;
+}
+
+.cellNeedsImprovement {
+  background: color-mix(in srgb, var(--status-warning) 18%, var(--surface-2));
+  color: var(--status-warning);
+  font-weight: 600;
+}
+
+.cellPoor {
+  background: color-mix(in srgb, var(--status-poor) 22%, var(--surface-2));
+  color: var(--status-poor);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+.cellNoData {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+/* Explorer: list + detail */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filterRow {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.filterChip {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.filterChipActive {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.resultCount {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.bulkAuditButton {
+  margin-bottom: 1rem;
+}
+
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(16rem, 23rem) 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 48rem) {
+  .explorer {
+    grid-template-columns: 1fr;
+  }
+
+  .listPane.detailOpenMobile {
+    display: none;
+  }
+}
+
+.listPane {
+  display: flex;
+  flex-direction: column;
+  max-height: 38rem;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--gridline);
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row:hover {
+  background: var(--surface-2);
+}
+
+.rowActive {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+.rowTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rowPath {
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.rowTemplate {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.rowMetrics {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.rowMetric {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.rowMetricLabel {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.textGood {
+  color: var(--status-good);
+}
+
+.textGood .rowMetricLabel {
+  color: var(--status-good);
+}
+
+.textNeedsImprovement {
+  color: var(--status-warning);
+}
+
+.textNeedsImprovement .rowMetricLabel {
+  color: var(--status-warning);
+}
+
+.textPoor {
+  color: var(--status-poor);
+  font-weight: 500;
+}
+
+.textPoor .rowMetricLabel {
+  color: var(--status-poor);
+}
+
+.detailPane {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+  min-height: 12rem;
+}
+
+.detailEmpty {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 12rem;
+  text-align: center;
+}
+
+.backButton {
+  display: none;
+  font-size: 0.82rem;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+
+@media (max-width: 48rem) {
+  .backButton {
+    display: inline-block;
+  }
+}
+
+.detailHeader {
+  margin-bottom: 1rem;
+}
+
+.detailAuditButton {
+  margin-top: 0.75rem;
+}
+
+.detailUrl {
+  font-size: 0.9rem;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.detailMeta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.strategyToggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  margin-top: 0.6rem;
+}
+
+.strategyButton {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.strategyActive {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.detailStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

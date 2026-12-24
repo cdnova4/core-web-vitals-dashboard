@@ -1,0 +1,74 @@
+.wrap {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
+  border-radius: 0.2rem;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.4rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(-0.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: max-content;
+  max-width: 13rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--text-primary);
+  color: var(--page);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+  white-space: normal;
+  box-shadow: var(--shadow-pop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s ease, transform 0.1s ease;
+}
+
+.wrap:hover .tooltip,
+.wrap:focus-visible .tooltip,
+.wrap:focus .tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.alignStart {
+  left: 0;
+  transform: translateY(-0.25rem);
+}
+
+.alignEnd {
+  left: auto;
+  right: 0;
+  transform: translateY(-0.25rem);
+}
+
+.wrap:hover .alignStart,
+.wrap:focus-visible .alignStart,
+.wrap:focus .alignStart,
+.wrap:hover .alignEnd,
+.wrap:focus-visible .alignEnd,
+.wrap:focus .alignEnd {
+  transform: translateY(0);
+}
+
+.tooltipTitle {
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.tooltipThreshold {
+  color: color-mix(in srgb, var(--page) 70%, transparent);
+  font-weight: 500;
+}
