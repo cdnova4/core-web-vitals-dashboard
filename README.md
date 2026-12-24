@@ -233,3 +233,7 @@ Resolved this session, kept here for the record:
   (`MetricLabel`) - a zero-JS, CSS-only tooltip (pure `:hover`/`:focus`, no
   click handler) showing the metric's full name, a one-line explanation, and
   its "good" threshold.
+
+## License
+
+[MIT](LICENSE)
