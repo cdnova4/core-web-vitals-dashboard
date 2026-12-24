@@ -11,6 +11,12 @@ This is a personal/portfolio project, not a production SaaS. See
 [Known limitations & roadmap](#known-limitations--roadmap) before pointing it
 at anything you depend on.
 
+![Illustrative mockup of the dashboard - fabricated example data, not a live screenshot](docs/preview.svg)
+
+*Mockup, not a screenshot - built by hand to show the real-user-vs-lab layout
+and the per-template heatmap without a live demo site to point a camera at.
+See [Try it](#try-it) below for genuine output from an actual audit.*
+
 ## What it does
 
 - **Discovers a site's structure** by crawling its sitemap(s) and classifying

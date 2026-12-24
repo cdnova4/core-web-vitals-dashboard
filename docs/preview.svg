@@ -1,0 +1,121 @@
+<svg width="920" height="560" viewBox="0 0 920 560" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <rect width="920" height="560" fill="#0b0b0d" />
+
+  <!-- top bar -->
+  <rect x="0" y="0" width="920" height="40" fill="#0b0b0d" stroke="#ffffff14" stroke-width="1" />
+  <text x="24" y="25" fill="#f3f3f5" font-size="14" font-weight="700">Core Web Vitals</text>
+
+  <!-- breadcrumb + title -->
+  <text x="24" y="70" fill="#7b96ff" font-size="12">Sites</text>
+  <text x="58" y="70" fill="#8c8c95" font-size="12"> / example-shop.com</text>
+  <text x="24" y="98" fill="#f3f3f5" font-size="22" font-weight="700">example-shop.com</text>
+  <text x="24" y="118" fill="#8c8c95" font-size="12">Discovered 2h ago - real-user data refreshed 1h ago</text>
+
+  <!-- card 1: real-user vs lab -->
+  <rect x="24" y="136" width="872" height="168" rx="14" fill="#141417" stroke="#ffffff14" stroke-width="1" />
+  <text x="48" y="166" fill="#f3f3f5" font-size="14" font-weight="600">Site-level: origin real-user data vs homepage lab run (mobile)</text>
+
+  <text x="48" y="196" fill="#8c8c95" font-size="11" letter-spacing="1">REAL-USER (CRUX)</text>
+  <text x="488" y="196" fill="#8c8c95" font-size="11" letter-spacing="1">LAB (PAGESPEED INSIGHTS)</text>
+
+  <!-- real-user metrics -->
+  <g font-size="11" fill="#8c8c95">
+    <text x="48" y="220">LCP</text>
+    <text x="168" y="220">INP</text>
+    <text x="288" y="220">CLS</text>
+  </g>
+  <g font-size="26" font-weight="700" fill="#0cce6b">
+    <text x="48" y="252">1.3s</text>
+    <text x="168" y="252">198ms</text>
+    <text x="288" y="252">0.05</text>
+  </g>
+  <g font-size="11" fill="#0cce6b">
+    <text x="48" y="270">&#9679; Good</text>
+    <text x="168" y="270">&#9679; Good</text>
+    <text x="288" y="270">&#9679; Good</text>
+  </g>
+
+  <!-- lab metrics -->
+  <g font-size="11" fill="#8c8c95">
+    <text x="488" y="220">LCP</text>
+    <text x="608" y="220">TBT</text>
+    <text x="728" y="220">CLS</text>
+  </g>
+  <g font-size="26" font-weight="700">
+    <text x="488" y="252" fill="#ffa400">3.1s</text>
+    <text x="608" y="252" fill="#ff4e42">620ms</text>
+    <text x="728" y="252" fill="#0cce6b">0.02</text>
+  </g>
+  <g font-size="11">
+    <text x="488" y="270" fill="#ffa400">&#9679; Needs improvement</text>
+    <text x="608" y="270" fill="#ff4e42">&#9679; Poor</text>
+    <text x="728" y="270" fill="#0cce6b">&#9679; Good</text>
+  </g>
+
+  <text x="48" y="292" fill="#8c8c95" font-size="10">Real-user numbers reflect actual visitor devices over the past 28 days; lab is one simulated run.</text>
+
+  <!-- card 2: who needs attention heatmap -->
+  <rect x="24" y="320" width="872" height="220" rx="14" fill="#141417" stroke="#ffffff14" stroke-width="1" />
+  <text x="48" y="350" fill="#f3f3f5" font-size="14" font-weight="600">Who needs attention</text>
+
+  <!-- heatmap header -->
+  <g font-size="10" fill="#8c8c95" letter-spacing="1">
+    <text x="190" y="378" text-anchor="middle">LCP</text>
+    <text x="330" y="378" text-anchor="middle">INP</text>
+    <text x="470" y="378" text-anchor="middle">CLS</text>
+    <text x="610" y="378" text-anchor="middle">FCP</text>
+    <text x="750" y="378" text-anchor="middle">TTFB</text>
+  </g>
+
+  <!-- rows -->
+  <g font-size="12" fill="#c4c4ca" font-weight="600">
+    <text x="48" y="412">Home</text>
+    <text x="48" y="452">Category</text>
+    <text x="48" y="492">Product</text>
+  </g>
+
+  <!-- cell helper grid: 5 columns x 3 rows, colored rects with values -->
+  <!-- row: Home -->
+  <g font-size="12" font-weight="600">
+    <rect x="140" y="392" width="100" height="30" rx="6" fill="#0cce6b29" />
+    <text x="190" y="412" text-anchor="middle" fill="#0cce6b">1.2s</text>
+    <rect x="280" y="392" width="100" height="30" rx="6" fill="#0cce6b29" />
+    <text x="330" y="412" text-anchor="middle" fill="#0cce6b">180ms</text>
+    <rect x="420" y="392" width="100" height="30" rx="6" fill="#0cce6b29" />
+    <text x="470" y="412" text-anchor="middle" fill="#0cce6b">0.04</text>
+    <rect x="560" y="392" width="100" height="30" rx="6" fill="#0cce6b29" />
+    <text x="610" y="412" text-anchor="middle" fill="#0cce6b">900ms</text>
+    <rect x="700" y="392" width="100" height="30" rx="6" fill="#0cce6b29" />
+    <text x="750" y="412" text-anchor="middle" fill="#0cce6b">320ms</text>
+  </g>
+
+  <!-- row: Category -->
+  <g font-size="12" font-weight="600">
+    <rect x="140" y="432" width="100" height="30" rx="6" fill="#ffa40030" />
+    <text x="190" y="452" text-anchor="middle" fill="#ffa400">3.4s</text>
+    <rect x="280" y="432" width="100" height="30" rx="6" fill="#0cce6b29" />
+    <text x="330" y="452" text-anchor="middle" fill="#0cce6b">210ms</text>
+    <rect x="420" y="432" width="100" height="30" rx="6" fill="#ffa40030" />
+    <text x="470" y="452" text-anchor="middle" fill="#ffa400">0.14</text>
+    <rect x="560" y="432" width="100" height="30" rx="6" fill="#ffa40030" />
+    <text x="610" y="452" text-anchor="middle" fill="#ffa400">2.1s</text>
+    <rect x="700" y="432" width="100" height="30" rx="6" fill="#0cce6b29" />
+    <text x="750" y="452" text-anchor="middle" fill="#0cce6b">410ms</text>
+  </g>
+
+  <!-- row: Product -->
+  <g font-size="12" font-weight="700">
+    <rect x="140" y="472" width="100" height="30" rx="6" fill="#ff4e4238" />
+    <text x="190" y="492" text-anchor="middle" fill="#ff4e42">6.8s</text>
+    <rect x="280" y="472" width="100" height="30" rx="6" fill="#ffa40030" />
+    <text x="330" y="492" text-anchor="middle" fill="#ffa400">340ms</text>
+    <rect x="420" y="472" width="100" height="30" rx="6" fill="#ff4e4238" />
+    <text x="470" y="492" text-anchor="middle" fill="#ff4e42">0.31</text>
+    <rect x="560" y="472" width="100" height="30" rx="6" fill="#ff4e4238" />
+    <text x="610" y="492" text-anchor="middle" fill="#ff4e42">4.9s</text>
+    <rect x="700" y="472" width="100" height="30" rx="6" fill="#ffa40030" />
+    <text x="750" y="492" text-anchor="middle" fill="#ffa400">980ms</text>
+  </g>
+
+  <text x="48" y="528" fill="#55555c" font-size="10" font-style="italic">Illustrative mockup with fabricated example data - not a live screenshot.</text>
+</svg>
