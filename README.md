@@ -207,18 +207,6 @@ portfolio project and started being something people depended on.
    button click. Both are reasonable for a localhost tool, less so for
    anything shared.
 
-Resolved this session, kept here for the record:
-
-- ~~No Google API quota awareness~~ - the bulk "Run audits" button now shows
-  how many CrUX + PSI calls a batch will make once it crosses 15 pages.
-- ~~Two parallel UIs for template-level data~~ - the legacy
-  `/sites/[domain]/[template]` routes and their now-orphaned components
-  (`PageListItem`, `TemplateLinks`) were deleted; `SiteOverview` is the only
-  per-site view now.
-- ~~Thin automated test coverage~~ - added tests for the real-user/lab combine
-  logic (`combined-metric.ts`), aggregation, and all three Google API response
-  parsers (24 new tests). Components still have no automated tests.
-
 ## Design notes
 
 - Status colors (good/needs-improvement/poor) match Google's actual
